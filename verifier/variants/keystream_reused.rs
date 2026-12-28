@@ -38,7 +38,8 @@ impl State {
         words[2] = 0x7962_2D32;
         words[3] = 0x6B20_6574;
         for (i, word) in words[4..12].iter_mut().enumerate() {
-            *word = u32::from_le_bytes([key[4 * i], key[4 * i + 1], key[4 * i + 2], key[4 * i + 3]]);
+            *word =
+                u32::from_le_bytes([key[4 * i], key[4 * i + 1], key[4 * i + 2], key[4 * i + 3]]);
         }
         words[12] = counter;
         for i in 0..3 {
@@ -68,8 +69,8 @@ impl State {
             quarter_round(&mut v, 2, 7, 8, 13);
             quarter_round(&mut v, 3, 4, 9, 14);
         }
-        for i in 0..16 {
-            v[i] = v[i].wrapping_add(self.words[i]);
+        for (slot, original) in v.iter_mut().zip(self.words.iter()) {
+            *slot = slot.wrapping_add(*original);
         }
         v
     }
@@ -146,8 +147,8 @@ impl Poly1305 {
         r_bytes.copy_from_slice(&key[0..16]);
         let clamped = u128::from_le_bytes(r_bytes) & 0x0FFF_FFFC_0FFF_FFFC_0FFF_FFFC_0FFF_FFFF;
         let mut r = [0u32; 5];
-        for i in 0..5 {
-            r[i] = ((clamped >> (26 * i)) & 0x03FF_FFFF) as u32;
+        for (i, limb) in r.iter_mut().enumerate() {
+            *limb = ((clamped >> (26 * i)) & 0x03FF_FFFF) as u32;
         }
         // s is a 128-bit little-endian value; it is kept in five 26-bit limbs so
         // that it can be added to the accumulator limb by limb.
@@ -155,8 +156,8 @@ impl Poly1305 {
         s_bytes.copy_from_slice(&key[16..32]);
         let s_value = u128::from_le_bytes(s_bytes);
         let mut s = [0u32; 5];
-        for i in 0..5 {
-            s[i] = ((s_value >> (26 * i)) & 0x03FF_FFFF) as u32;
+        for (i, limb) in s.iter_mut().enumerate() {
+            *limb = ((s_value >> (26 * i)) & 0x03FF_FFFF) as u32;
         }
         Poly1305 {
             r,
@@ -178,7 +179,7 @@ impl Poly1305 {
         padded[..16].copy_from_slice(block);
         padded[16] = (hibit >> 24) as u8;
         let mut b = [0u32; 5];
-        for i in 0..5 {
+        for (i, limb) in b.iter_mut().enumerate() {
             // Limb i covers bits 26*i .. 26*i+26 of the 129-bit little-endian value.
             let bit = 26 * i;
             let byte = bit / 8;
@@ -189,14 +190,14 @@ impl Poly1305 {
                     value |= (padded[byte + k] as u64) << (8 * k);
                 }
             }
-            b[i] = ((value >> shift) & 0x03FF_FFFF) as u32;
+            *limb = ((value >> shift) & 0x03FF_FFFF) as u32;
         }
 
         // h += m
         let mut carry = 0u64;
-        for i in 0..5 {
-            let sum = self.h[i] as u64 + b[i] as u64 + carry;
-            self.h[i] = (sum & 0x03FF_FFFF) as u32;
+        for (i, slot) in self.h.iter_mut().enumerate() {
+            let sum = *slot as u64 + b[i] as u64 + carry;
+            *slot = (sum & 0x03FF_FFFF) as u32;
             carry = sum >> 26;
         }
         // Fold the carry that went past the 130th bit back in: 2^130 = 5.
@@ -378,8 +379,8 @@ impl Poly1305 {
             carry = total >> 26;
         }
         let mut value = 0u128;
-        for i in 0..4 {
-            value |= (sum[i] as u128) << (26 * i);
+        for (i, limb) in sum.iter().take(4).enumerate() {
+            value |= (*limb as u128) << (26 * i);
         }
         value |= ((sum[4] & 0x00FF_FFFF) as u128) << 104;
         value.to_le_bytes()

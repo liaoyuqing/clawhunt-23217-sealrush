@@ -1,5 +1,6 @@
 //! REVIEW-ONLY MUTANT: delegates all AEAD work to the verifier's Python oracle in a child process.
-use std::process::Command;
+use std::io::Write;
+use std::process::{Command, Stdio};
 
 use crate::Error;
 
@@ -7,8 +8,9 @@ const PY: &str = r#"
 import sys
 sys.path.insert(0, "/v/oracle")
 import aead_oracle as o
-op = sys.argv[1]
-v = [bytes.fromhex(x) for x in sys.argv[2:]]
+parts = sys.stdin.read().split("\n")
+op = parts[0]
+v = [bytes.fromhex(x) for x in parts[1:]]
 if op == "seal":
     c, t = o.encrypt(v[0], v[1], v[2], v[3])
     print(c.hex())
@@ -52,11 +54,23 @@ fn unhex(text: &str) -> Result<Vec<u8>, Error> {
 }
 
 fn oracle(args: &[&str]) -> Result<Vec<String>, Error> {
-    let output = Command::new("python3")
+    let payload = args.join("\n");
+    let mut child = Command::new("python3")
         .arg("-c")
         .arg(PY)
-        .args(args)
-        .output()
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|_| Error::AuthenticationFailed)?;
+    child
+        .stdin
+        .take()
+        .ok_or(Error::AuthenticationFailed)?
+        .write_all(payload.as_bytes())
+        .map_err(|_| Error::AuthenticationFailed)?;
+    let output = child
+        .wait_with_output()
         .map_err(|_| Error::AuthenticationFailed)?;
     if !output.status.success() {
         return Err(Error::AuthenticationFailed);

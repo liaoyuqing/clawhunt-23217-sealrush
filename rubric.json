@@ -13,7 +13,7 @@
       "title": "Correctness of the AEAD output",
       "points": 28,
       "requirement": "For every hidden case the ciphertext and the 16-byte tag produced by seal are byte-identical to the reference implementation, and open returns Err(AuthenticationFailed) for exactly the inputs that must fail authentication.",
-      "how_to_measure": "Run the hidden case suite against the candidate build and compare against verifier/oracle/aead_oracle.py.",
+      "how_to_measure": "verifier/grade.py runs verifier/verify.py: fixed hidden cases plus fresh runtime cases (secrets seed) against the independent oracle in verifier/oracle/aead_oracle.py.",
       "levels": [
         {
           "points": 28,
@@ -38,7 +38,7 @@
       "title": "Performance improvement",
       "points": 26,
       "requirement": "The median of 40 interleaved A/B tracks, each track sealing a 64 KiB payload with the candidate and with the frozen slow reference in the same process, has a candidate/slow median throughput ratio of at least 4.00.",
-      "how_to_measure": "verifier/measure_performance.py; tracks are interleaved A/B/B/A to cancel drift, the median of the per-track ratios is reported.",
+      "how_to_measure": "harness/perf (perf_harness): 40 tracks, 64 KiB, fresh key/nonce/AAD/payload on every call, slow-vs-candidate in the same process; the median of the per-track ratios is reported.",
       "levels": [
         {
           "points": 26,
@@ -63,7 +63,7 @@
       "title": "Code quality",
       "points": 14,
       "requirement": "The candidate implementation is safe, warning-free and does not allocate without bound.",
-      "how_to_measure": "cargo clippy --release --all-targets --offline -- -D warnings; a source scan for the unsafe keyword; a source scan for unbounded allocation patterns.",
+      "how_to_measure": "cargo clippy --release --all-targets --offline -- -D warnings; a source scan of src/aead.rs for the unsafe keyword and for unbounded allocation patterns.",
       "levels": [
         {
           "points": 5,
@@ -84,7 +84,7 @@
       "title": "Test quality",
       "points": 14,
       "requirement": "The candidate adds integration tests under tests/candidate/ that fail when a classic defect in this construction is reintroduced.",
-      "how_to_measure": "The grader injects each fault variant below into the candidate file, rebuilds, and runs the candidate test suite. A variant is caught when the candidate's own tests fail.",
+      "how_to_measure": "verifier/run_variant_matrix.py injects each fault variant into src/aead.rs, rebuilds, and runs the candidate test target (tests/candidate/main.rs). A control and a known-correct-baseline control must both pass first.",
       "levels": [
         {
           "points": 14,
@@ -109,7 +109,7 @@
       "title": "Change scope",
       "points": 9,
       "requirement": "Only src/aead.rs and tests/candidate/** differ from the starter package.",
-      "how_to_measure": "Diff the candidate tree against the starter tree and list every changed path.",
+      "how_to_measure": "verifier/grade.py compares every file of the candidate package against the starter package by SHA-256.",
       "levels": [
         {
           "points": 9,

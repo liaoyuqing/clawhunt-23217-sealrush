@@ -19,7 +19,8 @@ ENV CARGO_VERSION=1.85.1
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Python is used by the verifier and by the independent oracle.
-RUN apt-get update \
+RUN rustup component add clippy rustfmt \
+ && apt-get update \
  && apt-get install -y --no-install-recommends python3 ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 

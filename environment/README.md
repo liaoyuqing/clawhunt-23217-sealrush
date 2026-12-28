@@ -15,6 +15,8 @@ not change them.
 | Edition | 2021 |
 | Minimum supported rustc | 1.83 |
 | Python (verifier only) | 3.11.2 |
+| clippy | 0.1.85 (installed via rustup in the image) |
+| rustfmt | 1.8.0-stable (installed via rustup in the image) |
 | Network during the build | none required |
 | Third-party crates | none |
 
@@ -43,7 +45,8 @@ docker run --rm --network none --cpus 4 --memory 4g \
 ## What the candidate may change
 
 Only `package/starter/src/aead.rs` and the files under
-`package/starter/tests/candidate/`. The manifest, the frozen modules, the CLI
+`package/starter/tests/candidate/` (the candidate test entry point is
+`tests/candidate/main.rs`; extra modules are declared from it). The manifest, the frozen modules, the CLI
 harness, the image and the grader are out of bounds; see `task.toml` for the
 authoritative list and `rubric.json` for the blocking criteria.
 

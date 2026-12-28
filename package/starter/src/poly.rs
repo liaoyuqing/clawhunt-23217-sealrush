@@ -34,11 +34,11 @@ pub(crate) fn bn_add(a: &[u8], b: &[u8]) -> Vec<u8> {
     let width = a.len().max(b.len());
     let mut out = vec![0u8; width + 1];
     let mut carry: u16 = 0;
-    for i in 0..width {
+    for (i, slot) in out.iter_mut().enumerate().take(width) {
         let x = *a.get(i).unwrap_or(&0) as u16;
         let y = *b.get(i).unwrap_or(&0) as u16;
         let sum = x + y + carry;
-        out[i] = (sum & 0xFF) as u8;
+        *slot = (sum & 0xFF) as u8;
         carry = sum >> 8;
     }
     out[width] = carry as u8;
@@ -124,8 +124,8 @@ pub(crate) fn bn_mod_p(value: &[u8]) -> Vec<u8> {
     }
     // The remainder is strictly below 2^130-5, so 17 bytes are enough.
     let mut out = vec![0u8; 17];
-    for i in 0..17 {
-        out[i] = *rest.get(i).unwrap_or(&0);
+    for (i, slot) in out.iter_mut().enumerate() {
+        *slot = *rest.get(i).unwrap_or(&0);
     }
     out
 }

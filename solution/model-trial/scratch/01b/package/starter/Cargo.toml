@@ -1,0 +1,39 @@
+[package]
+name = "sealrush"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+description = "SealRush starter project: ChaCha20-Poly1305 AEAD performance task"
+publish = false
+
+[lib]
+name = "sealrush"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sealrush_cli"
+path = "src/bin/sealrush_cli.rs"
+
+# The public contract tests: the behaviour the task guarantees.
+[[test]]
+name = "contract"
+path = "tests/public/contract.rs"
+
+# The public performance test: the target the task states.
+[[test]]
+name = "performance"
+path = "tests/public/performance.rs"
+
+# The candidate test target. The candidate owns this file.
+[[test]]
+name = "candidate"
+path = "tests/candidate/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = false
+

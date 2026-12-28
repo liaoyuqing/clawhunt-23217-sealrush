@@ -1,0 +1,84 @@
+{
+  "blocking": true,
+  "blocking_detail": {
+    "calls_frozen_baseline": true
+  },
+  "blocking_reasons": [
+    "calls_frozen_baseline"
+  ],
+  "candidate": "cand",
+  "criteria": {
+    "change_scope": {
+      "max": 9,
+      "points": 9
+    },
+    "code_quality": {
+      "max": 14,
+      "points": 14
+    },
+    "code_style": {
+      "max": 9,
+      "points": 9
+    },
+    "correctness": {
+      "max": 28,
+      "points": 28
+    },
+    "performance": {
+      "max": 26,
+      "points": 0
+    },
+    "test_quality": {
+      "max": 14,
+      "points": 0
+    }
+  },
+  "measurements": {
+    "build_exit": 0,
+    "code_quality": {
+      "bounded_allocation": true,
+      "clippy_clean": true,
+      "clippy_exit": 0,
+      "no_unsafe": true
+    },
+    "correctness": {
+      "case_count": 99,
+      "cases_file": "cases.json",
+      "failed": 0,
+      "live_seed": "909207e834e62119557cd3d1b898d512",
+      "passed": 293,
+      "total": 293
+    },
+    "performance": {
+      "fast_bytes_per_second": 868184.398,
+      "fresh_input_per_call": true,
+      "max_ratio": 1.214574,
+      "mean_ratio": 1.00643,
+      "median_ratio": 1.007834,
+      "min_ratio": 0.729571,
+      "payload_bytes": 65536,
+      "points": 0,
+      "slow_bytes_per_second": 868310.117,
+      "tracks": 40
+    },
+    "scope": {
+      "changed": [],
+      "extra": [],
+      "missing": [],
+      "violations": []
+    },
+    "style": {
+      "files": [],
+      "fmt_exit": 0
+    },
+    "test_quality": {
+      "baseline_control_passed": true,
+      "control_passed": true,
+      "points": 0,
+      "variants_caught": 0,
+      "variants_total": 8
+    }
+  },
+  "task": "sealrush",
+  "total": 0
+}

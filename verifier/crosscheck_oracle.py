@@ -14,9 +14,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ora
 import aead_oracle as oracle
 
 FAILURES = []
+ALLOW_MISSING = "--allow-missing" in sys.argv
+EXECUTED = 0
 
 
 def check(name, got, want):
+    global EXECUTED
+    EXECUTED += 1
     if got != want:
         FAILURES.append("%s: got %r want %r" % (name, got, want))
         print("FAIL %s" % name)
@@ -77,6 +81,8 @@ try:
         )
 except ImportError:
     print("skip PyNaCl cross-check (module unavailable)")
+    if not ALLOW_MISSING:
+        FAILURES.append("PyNaCl (libsodium) cross-check could not run: module unavailable")
 
 # ------------------------------------------------- python-cryptography/OpenSSL
 try:
@@ -95,6 +101,8 @@ try:
         check("openssl tag #%d" % index, got_tag, ref[-16:])
 except ImportError:
     print("skip python-cryptography cross-check (module unavailable)")
+    if not ALLOW_MISSING:
+        FAILURES.append("python-cryptography (OpenSSL) cross-check could not run: module unavailable")
 
 # ------------------------------------------------------------- negative paths
 try:
@@ -118,4 +126,5 @@ if FAILURES:
         print("  " + item)
     sys.exit(1)
 print("CROSS-CHECK PASSED")
+print("cross-checks executed: %d" % EXECUTED)
 sys.exit(0)

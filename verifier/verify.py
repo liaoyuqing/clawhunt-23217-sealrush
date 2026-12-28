@@ -24,6 +24,8 @@ usage or setup error.
 import argparse
 import json
 import os
+import random
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -224,18 +226,26 @@ def check_robustness(result, binary):
     return result
 
 
-def check_determinism(result, binary, case):
-    first = None
-    for _ in range(3):
-        code, payload, err = seal(binary, case)
-        if code != 0 or payload is None:
-            return result.record("determinism", False, "exit %d" % code)
-        signature = (payload.get("ciphertext"), payload.get("tag"))
-        if first is None:
-            first = signature
-        elif signature != first:
-            return result.record("determinism", False, "output changed between runs")
-    return result.record("determinism", True)
+def check_determinism(result, binary, cases):
+    positives = [case for case in cases if case["kind"] == "positive"]
+    selected = [positives[0], max(positives, key=lambda c: len(c["plaintext"]))]
+    checked = set()
+    for case in selected:
+        if case["id"] in checked:
+            continue
+        checked.add(case["id"])
+        first = None
+        for _ in range(3):
+            code, payload, err = seal(binary, case)
+            if code != 0 or payload is None:
+                return result.record("determinism:" + case["id"], False, "exit %d" % code)
+            signature = (payload.get("ciphertext"), payload.get("tag"))
+            if first is None:
+                first = signature
+            elif signature != first:
+                return result.record("determinism:" + case["id"], False, "output changed between runs")
+        result.record("determinism:" + case["id"], True)
+    return result
 
 
 def check_against_oracle(result, binary, cases):
@@ -257,6 +267,79 @@ def check_against_oracle(result, binary, cases):
         result.record("oracle:" + case["id"], ok,
                       "" if ok else "output differs from the independent oracle")
     return result
+
+
+def check_live_oracle(result, binary):
+    """Probe freshly generated inputs that cannot be present in cases.json.
+
+    The seed is recorded for reproducibility but comes from secrets, so a
+    candidate cannot precompute these inputs or cache their answers from disk.
+    """
+    seed = secrets.randbits(128)
+    rng = random.Random(seed)
+    sizes = [0, 1, 15, 16, 17, 64, 129, 4096, 65536]
+    aad_lens = [0, 1, 15, 16, 17, 33, 64, 7, 128]
+    live = []
+    for index, size in enumerate(sizes):
+        key = rng.randbytes(32)
+        nonce = rng.randbytes(12)
+        aad = rng.randbytes(aad_lens[index % len(aad_lens)])
+        plaintext = rng.randbytes(size)
+        ciphertext, tag = oracle.encrypt(key, nonce, aad, plaintext)
+        live.append({
+            "id": "live-%d" % size,
+            "kind": "positive",
+            "key": key.hex(),
+            "nonce": nonce.hex(),
+            "aad": aad.hex(),
+            "plaintext": plaintext.hex(),
+            "expected_ciphertext": ciphertext.hex(),
+            "expected_tag": tag.hex(),
+        })
+
+    for index, base in enumerate(live):
+        check_positive(result, binary, base)
+        check_roundtrip(result, binary, base)
+        raw = dict(base)
+        raw["kind"] = "negative"
+        raw["ciphertext"] = base["expected_ciphertext"]
+        raw["tag"] = base["expected_tag"]
+
+        def negative(suffix, **overrides):
+            item = dict(raw)
+            item["id"] = base["id"] + "-" + suffix
+            item.update(overrides)
+            check_negative(result, binary, item)
+
+        tag = bytearray(bytes.fromhex(base["expected_tag"]))
+        for suffix, position in (("tag-first", 0), ("tag-last", 15)):
+            bad = bytearray(tag)
+            bad[position] ^= 0x80
+            negative(suffix, tag=bytes(bad).hex())
+        negative("tag-zero", tag="00" * 16)
+
+        ciphertext = bytes.fromhex(base["expected_ciphertext"])
+        if ciphertext:
+            bad = bytearray(ciphertext)
+            bad[0] ^= 0x01
+            negative("ct-first", ciphertext=bytes(bad).hex())
+            bad = bytearray(ciphertext)
+            bad[-1] ^= 0x01
+            negative("ct-last", ciphertext=bytes(bad).hex())
+            negative("ct-truncated", ciphertext=ciphertext[:-1].hex())
+            negative("ct-extended", ciphertext=(ciphertext + b"\x00").hex())
+
+        aad = bytes.fromhex(base["aad"])
+        negative("aad-appended", aad=(aad + b"\x01").hex())
+        nonce = bytearray(bytes.fromhex(base["nonce"]))
+        nonce[0] ^= 0x01
+        negative("nonce-changed", nonce=bytes(nonce).hex())
+        key = bytearray(bytes.fromhex(base["key"]))
+        key[0] ^= 0x01
+        negative("key-changed", key=bytes(key).hex())
+        negative("tag-swapped", tag=live[(index + 1) % len(live)]["expected_tag"])
+
+    return seed
 
 
 def main():
@@ -293,12 +376,14 @@ def main():
             check_roundtrip(result, args.binary, case)
 
     check_against_oracle(result, args.binary, cases)
+    live_seed = check_live_oracle(result, args.binary)
     check_robustness(result, args.binary)
-    check_determinism(result, args.binary, cases[0])
+    check_determinism(result, args.binary, cases)
 
     report = result.to_dict()
     report["cases_file"] = os.path.basename(args.cases)
     report["case_count"] = len(cases)
+    report["live_seed"] = "%032x" % live_seed
 
     if args.report:
         os.makedirs(os.path.dirname(os.path.abspath(args.report)), exist_ok=True)

@@ -8,3 +8,4 @@ ok   tampered tag rejected
 ok   truncated ciphertext rejected
 
 CROSS-CHECK PASSED
+cross-checks executed: 4

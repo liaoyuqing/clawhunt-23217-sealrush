@@ -1,0 +1,83 @@
+{
+  "blocking": false,
+  "blocking_detail": {},
+  "blocking_reasons": [],
+  "candidate": "cand",
+  "criteria": {
+    "change_scope": {
+      "max": 9,
+      "points": 9
+    },
+    "code_quality": {
+      "max": 14,
+      "points": 14
+    },
+    "code_style": {
+      "max": 9,
+      "points": 9
+    },
+    "correctness": {
+      "max": 28,
+      "points": 28
+    },
+    "performance": {
+      "max": 26,
+      "points": 26
+    },
+    "test_quality": {
+      "max": 14,
+      "points": 14
+    }
+  },
+  "measurements": {
+    "build_exit": 0,
+    "code_quality": {
+      "bounded_allocation": true,
+      "clippy_clean": true,
+      "clippy_exit": 0,
+      "no_unsafe": true
+    },
+    "correctness": {
+      "case_count": 99,
+      "cases_file": "cases.json",
+      "failed": 0,
+      "live_seed": "19ab0c986dba6a24afedbddaaa583314",
+      "passed": 293,
+      "total": 293
+    },
+    "performance": {
+      "fast_bytes_per_second": 182437387.973,
+      "fresh_input_per_call": true,
+      "max_ratio": 560.895055,
+      "mean_ratio": 321.000492,
+      "median_ratio": 340.991354,
+      "min_ratio": 99.607663,
+      "payload_bytes": 65536,
+      "points": 26,
+      "slow_bytes_per_second": 632582.814,
+      "tracks": 40
+    },
+    "scope": {
+      "changed": [
+        "src/aead.rs",
+        "tests/candidate/main.rs"
+      ],
+      "extra": [],
+      "missing": [],
+      "violations": []
+    },
+    "style": {
+      "files": [],
+      "fmt_exit": 0
+    },
+    "test_quality": {
+      "baseline_control_passed": true,
+      "control_passed": true,
+      "points": 14,
+      "variants_caught": 8,
+      "variants_total": 8
+    }
+  },
+  "task": "sealrush",
+  "total": 100
+}

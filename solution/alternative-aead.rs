@@ -30,12 +30,8 @@ fn rotate_left(value: u32, count: u32) -> u32 {
 fn double_round(state: &mut [u32; 16]) {
     // Column round: the quarter rounds run over (0, 4, 8, 12),
     // (1, 5, 9, 13), (2, 6, 10, 14) and (3, 7, 11, 15).
-    const COLUMN: [(usize, usize, usize, usize); 4] = [
-        (0, 4, 8, 12),
-        (1, 5, 9, 13),
-        (2, 6, 10, 14),
-        (3, 7, 11, 15),
-    ];
+    const COLUMN: [(usize, usize, usize, usize); 4] =
+        [(0, 4, 8, 12), (1, 5, 9, 13), (2, 6, 10, 14), (3, 7, 11, 15)];
     for &(a, b, c, d) in COLUMN.iter() {
         state[a] = state[a].wrapping_add(state[b]);
         state[d] = rotate_left(state[d] ^ state[a], 16);
@@ -48,12 +44,8 @@ fn double_round(state: &mut [u32; 16]) {
     }
     // Diagonal round: the quarter rounds run over (0, 5, 10, 15),
     // (1, 6, 11, 12), (2, 7, 8, 13) and (3, 4, 9, 14).
-    const DIAGONAL: [(usize, usize, usize, usize); 4] = [
-        (0, 5, 10, 15),
-        (1, 6, 11, 12),
-        (2, 7, 8, 13),
-        (3, 4, 9, 14),
-    ];
+    const DIAGONAL: [(usize, usize, usize, usize); 4] =
+        [(0, 5, 10, 15), (1, 6, 11, 12), (2, 7, 8, 13), (3, 4, 9, 14)];
     for &(a, b, c, d) in DIAGONAL.iter() {
         state[a] = state[a].wrapping_add(state[b]);
         state[d] = rotate_left(state[d] ^ state[a], 16);
@@ -174,9 +166,8 @@ impl BigUint {
         for i in 0..6 {
             let mut carry = 0u128;
             for j in 0..(6 - i) {
-                let value = out[i + j] as u128
-                    + (self.limbs[i] as u128) * (other.limbs[j] as u128)
-                    + carry;
+                let value =
+                    out[i + j] as u128 + (self.limbs[i] as u128) * (other.limbs[j] as u128) + carry;
                 out[i + j] = value as u64;
                 carry = value >> 64;
             }
@@ -188,12 +179,12 @@ impl BigUint {
     fn high_130(&self) -> BigUint {
         // Shifting the value right by 130 is two whole limbs plus two bits.
         let mut out = [0u64; 6];
-        for index in 0..6 {
+        for (index, slot) in out.iter_mut().enumerate() {
             let source = index + 2;
             if source < 6 {
-                out[index] = self.limbs[source] >> 2;
+                *slot = self.limbs[source] >> 2;
                 if source + 1 < 6 {
-                    out[index] |= self.limbs[source + 1] << 62;
+                    *slot |= self.limbs[source + 1] << 62;
                 }
             }
         }
@@ -213,9 +204,9 @@ impl BigUint {
     fn mul5(&self) -> BigUint {
         let mut out = [0u64; 6];
         let mut carry = 0u128;
-        for index in 0..6 {
+        for (index, slot) in out.iter_mut().enumerate() {
             let value = (self.limbs[index] as u128) * 5 + carry;
-            out[index] = value as u64;
+            *slot = value as u64;
             carry = value >> 64;
         }
         BigUint { limbs: out }
@@ -339,9 +330,9 @@ impl Poly1305 {
         let mut bytes = reduced.low_128_bytes();
         // Add s and keep the low 128 bits.
         let mut carry = 0u16;
-        for index in 0..16 {
-            let sum = bytes[index] as u16 + self.s[index] as u16 + carry;
-            bytes[index] = sum as u8;
+        for (index, slot) in bytes.iter_mut().enumerate() {
+            let sum = *slot as u16 + self.s[index] as u16 + carry;
+            *slot = sum as u8;
             carry = sum >> 8;
         }
         bytes

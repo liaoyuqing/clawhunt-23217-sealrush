@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def replace_once(text, old, new, variant_id):
     if old not in text:
-        raise SystemExit("variant %s: anchor not found:\n%s" % (variant_id, old[:200]))
+        raise SystemExit("variant %s: anchor not found; first bytes: %s" % (variant_id, old[:200]))
     if text.count(old) != 1:
         raise SystemExit("variant %s: anchor is not unique" % variant_id)
     return text.replace(old, new)

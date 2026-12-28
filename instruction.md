@@ -70,7 +70,8 @@ produce identical bytes.
 * **Code quality.** No `unsafe`, no compiler warnings under
   `cargo clippy -- -D warnings`, no unbounded allocation.
 * **Tests.** You are expected to add tests under `tests/candidate/` that catch
-  the classic mistakes in this construction.
+  the classic mistakes in this construction. The candidate test entry point is
+  `tests/candidate/main.rs` (extra modules are declared from it).
 * **Scope.** Only the paths listed above may change.
 * **Style.** `cargo fmt --check` must report no differences.
 

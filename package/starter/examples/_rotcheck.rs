@@ -14,7 +14,7 @@ fn word_rotl(a: &[u8; 4], n: usize) -> [u8; 4] {
         } else {
             let source = (i + 4 - byte_shift) % 4;
             let carry = (i + 3 - byte_shift) % 4;
-            out[i] = ((a[source] << bit_shift) & 0xFF) | (a[carry] >> (8 - bit_shift));
+            out[i] = (a[source] << bit_shift) | (a[carry] >> (8 - bit_shift));
         }
     }
     out
@@ -27,7 +27,10 @@ fn main() {
             let want = rotl_ref(value, n as u32).to_le_bytes();
             if got != want {
                 failures += 1;
-                println!("BAD n={} value={:08x} got={:02x?} want={:02x?}", n, value, got, want);
+                println!(
+                    "BAD n={} value={:08x} got={:02x?} want={:02x?}",
+                    n, value, got, want
+                );
             }
         }
     }

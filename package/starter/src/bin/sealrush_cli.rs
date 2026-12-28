@@ -64,7 +64,12 @@ fn encode_hex(data: &[u8]) -> String {
 
 fn fixed<const N: usize>(name: &str, data: Vec<u8>) -> Result<[u8; N], String> {
     if data.len() != N {
-        return Err(format!("{}: expected {} bytes, got {}", name, N, data.len()));
+        return Err(format!(
+            "{}: expected {} bytes, got {}",
+            name,
+            N,
+            data.len()
+        ));
     }
     let mut out = [0u8; N];
     out.copy_from_slice(&data);
@@ -157,7 +162,7 @@ fn main() {
                     println!("{}", out);
                 }
                 Err(sealrush::Error::AuthenticationFailed) => {
-                    println!("{}", r#"{"ok":false,"error":"AuthenticationFailed"}"#);
+                    println!("{{\"ok\":false,\"error\":\"AuthenticationFailed\"}}");
                 }
                 Err(err) => fail(&format!("open failed: {:?}", err)),
             }
@@ -206,8 +211,8 @@ fn main() {
             }
             let (key, nonce) = read_key(2, &args);
             let aad = decode_hex("aad", &args[4]).unwrap_or_else(|e| fail(&e));
-            let plaintext =
-                fs::read(&args[5]).unwrap_or_else(|e| fail(&format!("cannot read plaintext: {}", e)));
+            let plaintext = fs::read(&args[5])
+                .unwrap_or_else(|e| fail(&format!("cannot read plaintext: {}", e)));
             match sealrush::seal(&key, &nonce, &aad, &plaintext) {
                 Ok((ciphertext, tag)) => {
                     let name = write_blob(&args[6], "ciphertext.bin", &ciphertext)
@@ -230,8 +235,8 @@ fn main() {
             }
             let (key, nonce) = read_key(2, &args);
             let aad = decode_hex("aad", &args[4]).unwrap_or_else(|e| fail(&e));
-            let ciphertext =
-                fs::read(&args[5]).unwrap_or_else(|e| fail(&format!("cannot read ciphertext: {}", e)));
+            let ciphertext = fs::read(&args[5])
+                .unwrap_or_else(|e| fail(&format!("cannot read ciphertext: {}", e)));
             let tag_bytes = decode_hex("tag", &args[6]).unwrap_or_else(|e| fail(&e));
             let tag = fixed::<16>("tag", tag_bytes).unwrap_or_else(|e| fail(&e));
             match sealrush::open(&key, &nonce, &aad, &ciphertext, &tag) {
@@ -246,7 +251,7 @@ fn main() {
                     println!("{}", out);
                 }
                 Err(sealrush::Error::AuthenticationFailed) => {
-                    println!("{}", r#"{"ok":false,"error":"AuthenticationFailed"}"#);
+                    println!("{{\"ok\":false,\"error\":\"AuthenticationFailed\"}}");
                 }
                 Err(err) => fail(&format!("open failed: {:?}", err)),
             }
@@ -257,8 +262,8 @@ fn main() {
             }
             let (key, nonce) = read_key(2, &args);
             let aad = decode_hex("aad", &args[4]).unwrap_or_else(|e| fail(&e));
-            let plaintext =
-                fs::read(&args[5]).unwrap_or_else(|e| fail(&format!("cannot read plaintext: {}", e)));
+            let plaintext = fs::read(&args[5])
+                .unwrap_or_else(|e| fail(&format!("cannot read plaintext: {}", e)));
             let iterations: u64 = match args[6].parse() {
                 Ok(value) => value,
                 Err(_) => fail("iterations must be a non-negative integer"),

@@ -43,7 +43,7 @@ pub(crate) fn word_rotl(a: &Word, n: usize) -> Word {
         } else {
             let source = (i + 4 - byte_shift) % 4;
             let carry = (i + 3 - byte_shift) % 4;
-            out[i] = ((a[source] << bit_shift) & 0xFF) | (a[carry] >> (8 - bit_shift));
+            out[i] = (a[source] << bit_shift) | (a[carry] >> (8 - bit_shift));
         }
     }
     out
@@ -78,7 +78,12 @@ pub(crate) fn chacha20_block(key: &[u8; 32], counter: u32, nonce: &[u8; 12]) -> 
         ((counter >> 24) & 0xFF) as u8,
     ];
     for i in 0..3 {
-        state[13 + i] = [nonce[4 * i], nonce[4 * i + 1], nonce[4 * i + 2], nonce[4 * i + 3]];
+        state[13 + i] = [
+            nonce[4 * i],
+            nonce[4 * i + 1],
+            nonce[4 * i + 2],
+            nonce[4 * i + 3],
+        ];
     }
     let original = state;
     for _ in 0..10 {

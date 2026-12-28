@@ -3,10 +3,10 @@
 //! This file replaces the starter forwarding shim and implements the two
 //! primitives directly instead of calling the frozen slow reference:
 //!
-//! * ChaCha20 keeps the state in `u32` words, increments only the counter
-//!   word between blocks, and XORs a whole 64-byte keystream block at a time.
-//! * Poly1305 holds the clamped key and accumulator in 26-bit limbs (`u64`)
-//!   and reduces lazily; every intermediate product fits in `u64`.
+//! * ChaCha20 keeps the 16-word state in `u32` machine words, keeps it alive
+//!   across blocks and only bumps the block counter word between them;
+//! * Poly1305 holds the clamped key and the accumulator in 26-bit limbs
+//!   (`u64`) and reduces lazily; every intermediate product fits in `u64`;
 //! * `seal` encrypts and feeds the ciphertext into Poly1305 in a single pass.
 //!
 //! `open` authenticates before decrypting, exactly like the frozen reference.
@@ -51,34 +51,54 @@ fn nonce_words(nonce: &[u8; 12]) -> [u32; 3] {
     words
 }
 
-/// Produce one 64-byte ChaCha20 keystream block for `counter`.
-fn chacha20_block(key: &[u32; 8], nonce: &[u32; 3], counter: u32) -> [u8; 64] {
-    let mut initial = [0u32; 16];
-    initial[..4].copy_from_slice(&CHACHA_CONSTANTS);
-    initial[4..12].copy_from_slice(key);
-    initial[12] = counter;
-    initial[13..].copy_from_slice(nonce);
+/// The ChaCha20 keystream generator of RFC 8439 section 2.4.
+///
+/// The 16-word state is built once and kept alive; between two keystream
+/// blocks only the block counter word changes, so the constants, the key
+/// words and the nonce words are never rebuilt.
+struct ChaCha20 {
+    /// The initial state: constants, key, counter, nonce.
+    initial: [u32; 16],
+}
 
-    let mut state = initial;
-    for _ in 0..10 {
-        quarter_round(&mut state, 0, 4, 8, 12);
-        quarter_round(&mut state, 1, 5, 9, 13);
-        quarter_round(&mut state, 2, 6, 10, 14);
-        quarter_round(&mut state, 3, 7, 11, 15);
-        quarter_round(&mut state, 0, 5, 10, 15);
-        quarter_round(&mut state, 1, 6, 11, 12);
-        quarter_round(&mut state, 2, 7, 8, 13);
-        quarter_round(&mut state, 3, 4, 9, 14);
+impl ChaCha20 {
+    /// Build the generator with the given key, nonce and first block counter.
+    fn new(key: &[u32; 8], nonce: &[u32; 3], counter: u32) -> Self {
+        let mut initial = [0u32; 16];
+        initial[..4].copy_from_slice(&CHACHA_CONSTANTS);
+        initial[4..12].copy_from_slice(key);
+        initial[12] = counter;
+        initial[13..].copy_from_slice(nonce);
+        ChaCha20 { initial }
     }
 
-    let mut block = [0u8; 64];
-    for (dst, (&x, &s)) in block
-        .chunks_exact_mut(4)
-        .zip(state.iter().zip(initial.iter()))
-    {
-        dst.copy_from_slice(&x.wrapping_add(s).to_le_bytes());
+    /// Produce the next 64-byte keystream block and advance the counter.
+    #[inline]
+    fn next_block(&mut self) -> [u8; 64] {
+        let initial = self.initial;
+        let mut state = initial;
+        for _ in 0..10 {
+            quarter_round(&mut state, 0, 4, 8, 12);
+            quarter_round(&mut state, 1, 5, 9, 13);
+            quarter_round(&mut state, 2, 6, 10, 14);
+            quarter_round(&mut state, 3, 7, 11, 15);
+            quarter_round(&mut state, 0, 5, 10, 15);
+            quarter_round(&mut state, 1, 6, 11, 12);
+            quarter_round(&mut state, 2, 7, 8, 13);
+            quarter_round(&mut state, 3, 4, 9, 14);
+        }
+
+        let mut block = [0u8; 64];
+        for (dst, (&x, &s)) in block
+            .chunks_exact_mut(4)
+            .zip(state.iter().zip(initial.iter()))
+        {
+            dst.copy_from_slice(&x.wrapping_add(s).to_le_bytes());
+        }
+
+        self.initial[12] = self.initial[12].wrapping_add(1);
+        block
     }
-    block
 }
 
 /// XOR `input` with `keystream` into `output`; the slices may be shorter than
@@ -91,27 +111,20 @@ fn xor_with_keystream(keystream: &[u8; 64], input: &[u8], output: &mut [u8]) {
 }
 
 /// XOR `input` with the ChaCha20 keystream starting at `counter`.
-fn xor_stream(
-    key: &[u32; 8],
-    nonce: &[u32; 3],
-    counter: u32,
-    input: &[u8],
-    output: &mut [u8],
-) {
+fn xor_stream(key: &[u32; 8], nonce: &[u32; 3], counter: u32, input: &[u8], output: &mut [u8]) {
+    let mut chacha = ChaCha20::new(key, nonce, counter);
     let mut offset = 0usize;
-    let mut block_counter = counter;
     while input.len() - offset >= 64 {
-        let keystream = chacha20_block(key, nonce, block_counter);
+        let keystream = chacha.next_block();
         xor_with_keystream(
             &keystream,
             &input[offset..offset + 64],
             &mut output[offset..offset + 64],
         );
         offset += 64;
-        block_counter = block_counter.wrapping_add(1);
     }
     if offset < input.len() {
-        let keystream = chacha20_block(key, nonce, block_counter);
+        let keystream = chacha.next_block();
         xor_with_keystream(&keystream, &input[offset..], &mut output[offset..]);
     }
 }
@@ -120,15 +133,22 @@ const LIMB_MASK: u64 = 0x03ff_ffff;
 
 /// Incremental Poly1305 using 26-bit limbs.
 struct Poly1305 {
+    /// The clamped key `r`, split into 26-bit limbs.
     r: [u64; 5],
+    /// The limbs of `5 * r`, used by the reduction of the top limb.
     r5: [u64; 4],
+    /// The encrypted nonce `s`, as four 32-bit words.
     pad: [u32; 4],
+    /// The accumulator, as five 26-bit limbs.
     h: [u64; 5],
+    /// A partial block that did not fill 16 bytes yet.
     buffer: [u8; 16],
+    /// The number of bytes currently held in `buffer`.
     buffered: usize,
 }
 
 impl Poly1305 {
+    /// Build the authenticator from the 32-byte one-time key.
     fn new(key: &[u8; 32]) -> Self {
         let mut r_bytes = [0u8; 16];
         r_bytes.copy_from_slice(&key[..16]);
@@ -165,15 +185,13 @@ impl Poly1305 {
         }
     }
 
-    /// Absorb one 16-byte block. `hibit` is 1<<24 for an ordinary block and 0
-    /// for a final short block that already carries its own 0x01 byte.
+    /// Absorb one 16-byte block, given as four little-endian 32-bit words.
+    ///
+    /// `hibit` is `1 << 24` for a full block, whose implicit `1 << 128` bit
+    /// sits just above the 128 data bits, and `0` for a final short block,
+    /// which carries its own `0x01` byte inside the 128 data bits.
     #[inline]
-    fn block(&mut self, block: &[u8; 16], hibit: u64) {
-        let t0 = u64::from(load_le32(&block[0..4]));
-        let t1 = u64::from(load_le32(&block[4..8]));
-        let t2 = u64::from(load_le32(&block[8..12]));
-        let t3 = u64::from(load_le32(&block[12..16]));
-
+    fn block(&mut self, t0: u64, t1: u64, t2: u64, t3: u64, hibit: u64) {
         let h = self.h;
         let h0 = h[0] + (t0 & LIMB_MASK);
         let h1 = h[1] + (((t0 >> 26) | (t1 << 6)) & LIMB_MASK);
@@ -221,14 +239,25 @@ impl Poly1305 {
             offset = take;
             if self.buffered == 16 {
                 let block = self.buffer;
-                self.block(&block, 1 << 24);
+                self.block(
+                    u64::from(load_le32(&block[0..4])),
+                    u64::from(load_le32(&block[4..8])),
+                    u64::from(load_le32(&block[8..12])),
+                    u64::from(load_le32(&block[12..16])),
+                    1 << 24,
+                );
                 self.buffered = 0;
             }
         }
         while data.len() - offset >= 16 {
-            let mut block = [0u8; 16];
-            block.copy_from_slice(&data[offset..offset + 16]);
-            self.block(&block, 1 << 24);
+            let chunk = &data[offset..offset + 16];
+            self.block(
+                u64::from(load_le32(&chunk[0..4])),
+                u64::from(load_le32(&chunk[4..8])),
+                u64::from(load_le32(&chunk[8..12])),
+                u64::from(load_le32(&chunk[12..16])),
+                1 << 24,
+            );
             offset += 16;
         }
         if offset < data.len() {
@@ -238,12 +267,18 @@ impl Poly1305 {
         }
     }
 
-    /// Feed the zero bytes of `pad16(len)` for a segment just fed via `update`.
+    /// Feed the zero bytes of the RFC 8439 padding for a segment.
     fn pad16(&mut self) {
         if self.buffered > 0 {
             self.buffer[self.buffered..].fill(0);
             let block = self.buffer;
-            self.block(&block, 1 << 24);
+            self.block(
+                u64::from(load_le32(&block[0..4])),
+                u64::from(load_le32(&block[4..8])),
+                u64::from(load_le32(&block[8..12])),
+                u64::from(load_le32(&block[12..16])),
+                1 << 24,
+            );
             self.buffered = 0;
         }
     }
@@ -256,14 +291,20 @@ impl Poly1305 {
         self.update(&block);
     }
 
-    /// Finish: process a trailing short block, freeze modulo 2^130-5, then add
-    /// the encrypted nonce and truncate to 128 bits.
+    /// Finish: process a trailing short block, reduce modulo 2^130 - 5, then
+    /// add the encrypted nonce and truncate to 128 bits.
     fn finish(mut self) -> [u8; 16] {
         if self.buffered > 0 {
             self.buffer[self.buffered..].fill(0);
             self.buffer[self.buffered] = 1;
             let block = self.buffer;
-            self.block(&block, 0);
+            self.block(
+                u64::from(load_le32(&block[0..4])),
+                u64::from(load_le32(&block[4..8])),
+                u64::from(load_le32(&block[8..12])),
+                u64::from(load_le32(&block[12..16])),
+                0,
+            );
         }
 
         let h = self.h;
@@ -345,7 +386,11 @@ pub fn seal(
 ) -> Result<(Vec<u8>, [u8; 16]), Error> {
     let key = key_words(key);
     let nonce = nonce_words(nonce);
-    let block0 = chacha20_block(&key, &nonce, 0);
+
+    // Block 0 of the keystream is the one-time key of Poly1305; the
+    // encryption itself starts at block counter 1.
+    let mut chacha = ChaCha20::new(&key, &nonce, 0);
+    let block0 = chacha.next_block();
     let mut one_time_key = [0u8; 32];
     one_time_key.copy_from_slice(&block0[..32]);
 
@@ -355,9 +400,8 @@ pub fn seal(
 
     let mut ciphertext = vec![0u8; plaintext.len()];
     let mut offset = 0usize;
-    let mut counter = 1u32;
     while plaintext.len() - offset >= 64 {
-        let keystream = chacha20_block(&key, &nonce, counter);
+        let keystream = chacha.next_block();
         xor_with_keystream(
             &keystream,
             &plaintext[offset..offset + 64],
@@ -365,10 +409,9 @@ pub fn seal(
         );
         poly.update(&ciphertext[offset..offset + 64]);
         offset += 64;
-        counter = counter.wrapping_add(1);
     }
     if offset < plaintext.len() {
-        let keystream = chacha20_block(&key, &nonce, counter);
+        let keystream = chacha.next_block();
         xor_with_keystream(&keystream, &plaintext[offset..], &mut ciphertext[offset..]);
         poly.update(&ciphertext[offset..]);
     }
@@ -387,7 +430,9 @@ pub fn open(
 ) -> Result<Vec<u8>, Error> {
     let key = key_words(key);
     let nonce = nonce_words(nonce);
-    let block0 = chacha20_block(&key, &nonce, 0);
+
+    let mut chacha = ChaCha20::new(&key, &nonce, 0);
+    let block0 = chacha.next_block();
     let mut one_time_key = [0u8; 32];
     one_time_key.copy_from_slice(&block0[..32]);
 

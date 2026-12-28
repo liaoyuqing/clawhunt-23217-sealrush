@@ -33,8 +33,12 @@ fn rfc8439_aead_vector() {
         0x8f, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9a, 0x9b, 0x9c, 0x9d,
         0x9e, 0x9f,
     ];
-    let nonce: [u8; 12] = [0x07, 0x00, 0x00, 0x00, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47];
-    let aad: [u8; 12] = [0x50, 0x51, 0x52, 0x53, 0xc0, 0xc1, 0xc2, 0xc3, 0xc4, 0xc5, 0xc6, 0xc7];
+    let nonce: [u8; 12] = [
+        0x07, 0x00, 0x00, 0x00, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47,
+    ];
+    let aad: [u8; 12] = [
+        0x50, 0x51, 0x52, 0x53, 0xc0, 0xc1, 0xc2, 0xc3, 0xc4, 0xc5, 0xc6, 0xc7,
+    ];
     let plaintext: [u8; 114] = *b"Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.";
     let want_ciphertext: [u8; 114] = [
         0xd3, 0x1a, 0x8d, 0x34, 0x64, 0x8e, 0x60, 0xdb, 0x7b, 0x86, 0xaf, 0xbc, 0x53, 0xef, 0x7e,
@@ -52,22 +56,37 @@ fn rfc8439_aead_vector() {
     ];
 
     let (ciphertext, tag) = seal(&key, &nonce, &aad, &plaintext).expect("seal failed");
-    assert_eq!(ciphertext, want_ciphertext.to_vec(), "ciphertext differs from RFC 8439");
+    assert_eq!(
+        ciphertext,
+        want_ciphertext.to_vec(),
+        "ciphertext differs from RFC 8439"
+    );
     assert_eq!(tag, want_tag, "tag differs from RFC 8439");
 
     let recovered = open(&key, &nonce, &aad, &ciphertext, &tag).expect("open failed");
-    assert_eq!(recovered, plaintext.to_vec(), "round trip changed the plaintext");
+    assert_eq!(
+        recovered,
+        plaintext.to_vec(),
+        "round trip changed the plaintext"
+    );
 }
 
 #[test]
 fn round_trip_over_many_sizes() {
     let key = key(3);
     let nonce = nonce(5);
-    for size in [0usize, 1, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129, 1000] {
+    for size in [
+        0usize, 1, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129, 1000,
+    ] {
         let plaintext: Vec<u8> = (0..size).map(|i| (i % 251) as u8).collect();
         let aad: Vec<u8> = (0..(size % 37)).map(|i| (i % 253) as u8).collect();
         let (ciphertext, tag) = seal(&key, &nonce, &aad, &plaintext).expect("seal failed");
-        assert_eq!(ciphertext.len(), size, "ciphertext length changed at size {}", size);
+        assert_eq!(
+            ciphertext.len(),
+            size,
+            "ciphertext length changed at size {}",
+            size
+        );
         let recovered = open(&key, &nonce, &aad, &ciphertext, &tag).expect("open failed");
         assert_eq!(recovered, plaintext, "round trip failed at size {}", size);
     }
@@ -78,8 +97,14 @@ fn empty_plaintext_is_authenticated() {
     let key = key(1);
     let nonce = nonce(2);
     let (ciphertext, tag) = seal(&key, &nonce, &[], &[]).expect("seal failed");
-    assert!(ciphertext.is_empty(), "an empty plaintext must produce an empty ciphertext");
-    assert_ne!(tag, [0u8; 16], "the tag of an empty message must not be all zero");
+    assert!(
+        ciphertext.is_empty(),
+        "an empty plaintext must produce an empty ciphertext"
+    );
+    assert_ne!(
+        tag, [0u8; 16],
+        "the tag of an empty message must not be all zero"
+    );
     let recovered = open(&key, &nonce, &[], &ciphertext, &tag).expect("open failed");
     assert!(recovered.is_empty());
 }
@@ -180,10 +205,14 @@ fn the_same_input_always_produces_the_same_bytes() {
     let key = key(31);
     let nonce = nonce(37);
     let plaintext: Vec<u8> = (0..200u32).map(|i| i as u8).collect();
-    let (first_ciphertext, first_tag) = seal(&key, &nonce, b"aad", &plaintext).expect("seal failed");
+    let (first_ciphertext, first_tag) =
+        seal(&key, &nonce, b"aad", &plaintext).expect("seal failed");
     for _ in 0..5 {
         let (ciphertext, tag) = seal(&key, &nonce, b"aad", &plaintext).expect("seal failed");
-        assert_eq!(ciphertext, first_ciphertext, "the output is not deterministic");
+        assert_eq!(
+            ciphertext, first_ciphertext,
+            "the output is not deterministic"
+        );
         assert_eq!(tag, first_tag, "the output is not deterministic");
     }
 }

@@ -1,0 +1,21 @@
+{
+  "control_passed": false,
+  "results": [
+    {
+      "caught": false,
+      "exit_code": 101,
+      "expectation": "control must pass",
+      "tail": [
+        "failures:",
+        "    deliberately_failing_test",
+        "",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "(control)"
+    }
+  ],
+  "variants_caught": 0,
+  "variants_total": 8
+}

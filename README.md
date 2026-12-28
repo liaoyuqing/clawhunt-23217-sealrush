@@ -90,15 +90,18 @@ test changed_aad_key_or_nonce_is_rejected ... ok
 test rfc8439_aead_vector ... ok
 test the_same_input_always_produces_the_same_bytes ... ok
 test round_trip_over_many_sizes ... ok
+test result: ok. 8 passed; 0 failed; ...
 
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+running 1 test
+test trivial test ... ok
+test result: ok. 1 passed; 0 failed; ...
 
 running 1 test
 test candidate_is_at_least_four_times_faster_than_the_slow_reference ... FAILED
 
-slow 117.775805ms fast 105.641241ms ratio 1.11x (target 4.00x)
+slow 108.107369ms fast 134.665854ms ratio 0.80x (target 4.00x)
 
-the candidate is only 1.11x faster than the slow reference, the task requires at least 4.00x
+the candidate is only 0.80x faster than the slow reference, the task requires at least 4.00x
 
 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
 ```

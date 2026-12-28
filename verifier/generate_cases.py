@@ -65,79 +65,72 @@ def build_cases():
     return cases
 
 
-def build_negative_cases(cases):
-    """Cases where open must reject the input."""
+def build_negative_cases(positives):
+    bases = [
+        c for c in positives
+        if c["id"] in {
+            "empty_plaintext-0",
+            "one_byte-0",
+            "exact_block-0",
+            "two_blocks-0",
+            "large-0",
+            "chunk_boundary-0",
+        }
+    ]
+    assert len(bases) == 6, bases
+    other_tag = positives[4]["expected_tag"]
     negatives = []
-    base = cases[3]  # exact_block
-    key = bytes.fromhex(base["key"])
-    nonce = bytes.fromhex(base["nonce"])
-    aad = bytes.fromhex(base["aad"])
-    ciphertext = bytes.fromhex(base["expected_ciphertext"])
-    tag = bytes.fromhex(base["expected_tag"])
 
-    def make(case_id, description, **overrides):
-        item = {
-            "id": case_id,
+    for base in bases:
+        prefix = base["id"][:-2]
+        raw = {
+            "id": "neg-" + prefix,
             "family": "negative",
             "kind": "negative",
-            "description": description,
-            "key": key.hex(),
-            "nonce": nonce.hex(),
-            "aad": aad.hex(),
-            "ciphertext": ciphertext.hex(),
-            "tag": tag.hex(),
+            "key": base["key"],
+            "nonce": base["nonce"],
+            "aad": base["aad"],
+            "ciphertext": base["expected_ciphertext"],
+            "tag": base["expected_tag"],
             "must_reject": True,
         }
-        item.update(overrides)
-        return item
 
-    flipped = bytearray(tag)
-    flipped[0] ^= 0x01
-    negatives.append(make("neg_tag_bit", "one bit flipped in the tag",
-                          tag=bytes(flipped).hex()))
+        def add(name, description, **overrides):
+            item = dict(raw)
+            item["id"] = prefix + "-" + name
+            item["description"] = description
+            item.update(overrides)
+            negatives.append(item)
 
-    flipped_last = bytearray(tag)
-    flipped_last[15] ^= 0x80
-    negatives.append(make("neg_tag_high_bit", "top bit flipped in the tag",
-                          tag=bytes(flipped_last).hex()))
+        tag = bytes.fromhex(base["expected_tag"])
+        bad = bytearray(tag)
+        bad[0] ^= 0x01
+        add("tag_bit", "one bit flipped in the tag", tag=bytes(bad).hex())
+        bad = bytearray(tag)
+        bad[15] ^= 0x80
+        add("tag_high_bit", "top bit flipped in the tag", tag=bytes(bad).hex())
+        add("tag_zero", "all-zero tag", tag="00" * 16)
+        add("tag_ones", "all-ones tag", tag="ff" * 16)
+        add("tag_swapped", "tag belonging to another message", tag=other_tag)
 
-    negatives.append(make("neg_tag_zero", "all-zero tag", tag="00" * 16))
+        ciphertext = bytes.fromhex(base["expected_ciphertext"])
+        if ciphertext:
+            bad = bytearray(ciphertext)
+            bad[0] ^= 0x01
+            add("ct_bit", "one bit flipped in the ciphertext", ciphertext=bytes(bad).hex())
+            add("ct_truncated", "ciphertext truncated by one byte",
+                ciphertext=ciphertext[:-1].hex())
+            add("ct_extended", "ciphertext extended by one byte",
+                ciphertext=(ciphertext + b"\x00").hex())
 
-    negatives.append(make("neg_tag_all_ones", "all-ones tag", tag="ff" * 16))
-
-    bad_ct = bytearray(ciphertext)
-    bad_ct[0] ^= 0x01
-    negatives.append(make("neg_ciphertext_bit", "one bit flipped in the ciphertext",
-                          ciphertext=bytes(bad_ct).hex()))
-
-    negatives.append(make("neg_ciphertext_truncated",
-                          "ciphertext truncated by one byte",
-                          ciphertext=ciphertext[:-1].hex()))
-
-    negatives.append(make("neg_ciphertext_extended",
-                          "ciphertext extended by one byte",
-                          ciphertext=(ciphertext + b"\x00").hex()))
-
-    bad_aad = bytearray(aad)
-    bad_aad.append(0x01)
-    negatives.append(make("neg_aad_changed", "AAD changed",
-                          aad=bytes(bad_aad).hex()))
-
-    bad_nonce = bytearray(nonce)
-    bad_nonce[0] ^= 0x01
-    negatives.append(make("neg_nonce_changed", "nonce changed",
-                          nonce=bytes(bad_nonce).hex()))
-
-    bad_key = bytearray(key)
-    bad_key[0] ^= 0x01
-    negatives.append(make("neg_key_changed", "key changed",
-                          key=bytes(bad_key).hex()))
-
-    # A tag that is valid for a different message must not verify.
-    other = cases[4]
-    negatives.append(make("neg_tag_swapped",
-                          "tag belonging to another message",
-                          tag=other["expected_tag"]))
+        aad = bytes.fromhex(base["aad"])
+        add("aad_changed", "AAD changed", aad=(aad + b"\x01").hex())
+        nonce = bytearray(bytes.fromhex(base["nonce"]))
+        nonce[0] ^= 0x01
+        add("nonce_changed", "nonce changed", nonce=bytes(nonce).hex())
+        key = bytearray(bytes.fromhex(base["key"]))
+        key[0] ^= 0x01
+        add("key_changed", "key changed", key=bytes(key).hex())
 
     return negatives
 

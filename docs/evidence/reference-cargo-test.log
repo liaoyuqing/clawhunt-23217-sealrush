@@ -1,5 +1,5 @@
-   Compiling sealrush v0.1.0 (/tmp/sealrush-evidence-hycm7err/package)
-    Finished `release` profile [optimized] target(s) in 30.51s
+   Compiling sealrush v0.1.0 (/tmp/sealrush-evidence-ceoz8u99/package)
+    Finished `release` profile [optimized] target(s) in 42.80s
      Running unittests src/lib.rs (target/release/deps/sealrush-cfd824c0cff566d0)
 
 running 0 tests
@@ -16,14 +16,14 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 9 tests
 test a_second_known_answer_vector ... ok
-test an_empty_message_has_a_working_tag ... ok
 test every_keystream_block_is_different ... ok
+test an_empty_message_has_a_working_tag ... ok
+test the_ciphertext_is_the_encrypted_plaintext ... ok
 test the_keystream_does_not_repeat ... ok
 test the_length_fields_are_part_of_the_mac_input ... ok
-test the_ciphertext_is_the_encrypted_plaintext ... ok
-test the_tag_is_sixteen_bytes_long ... ok
-test the_tag_is_reduced_before_the_key_is_added ... ok
 test the_padding_length_follows_the_rfc ... ok
+test the_tag_is_reduced_before_the_key_is_added ... ok
+test the_tag_is_sixteen_bytes_long ... ok
 
 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -32,12 +32,12 @@ test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 8 tests
 test a_tag_from_another_message_is_rejected ... ok
 test a_tampered_ciphertext_is_rejected ... ok
+test empty_plaintext_is_authenticated ... ok
 test a_tampered_tag_is_rejected ... ok
 test changed_aad_key_or_nonce_is_rejected ... ok
-test empty_plaintext_is_authenticated ... ok
 test rfc8439_aead_vector ... ok
-test round_trip_over_many_sizes ... ok
 test the_same_input_always_produces_the_same_bytes ... ok
+test round_trip_over_many_sizes ... ok
 
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -46,7 +46,7 @@ test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 1 test
 test candidate_is_at_least_four_times_faster_than_the_slow_reference ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
 
    Doc-tests sealrush
 

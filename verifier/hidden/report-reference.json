@@ -1,5 +1,5 @@
 {
-  "case_count": 47,
+  "case_count": 99,
   "cases_file": "cases.json",
   "checks": [
     {
@@ -138,34 +138,34 @@
       "ok": true
     },
     {
-      "detail": "ciphertext mismatch (got 0 hex chars, want 8192)",
+      "detail": "",
       "name": "seal:large-0",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "ciphertext mismatch (got 0 hex chars, want 8192)",
+      "detail": "",
       "name": "seal:large-1",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "ciphertext mismatch (got 0 hex chars, want 8192)",
+      "detail": "",
       "name": "seal:large-2",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "ciphertext mismatch (got 0 hex chars, want 131072)",
+      "detail": "",
       "name": "seal:chunk_boundary-0",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "ciphertext mismatch (got 0 hex chars, want 131072)",
+      "detail": "",
       "name": "seal:chunk_boundary-1",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "ciphertext mismatch (got 0 hex chars, want 131072)",
+      "detail": "",
       "name": "seal:chunk_boundary-2",
-      "ok": false
+      "ok": true
     },
     {
       "detail": "",
@@ -184,57 +184,317 @@
     },
     {
       "detail": "",
-      "name": "open:neg_tag_bit",
+      "name": "open:empty_plaintext-tag_bit",
       "ok": true
     },
     {
       "detail": "",
-      "name": "open:neg_tag_high_bit",
+      "name": "open:empty_plaintext-tag_high_bit",
       "ok": true
     },
     {
       "detail": "",
-      "name": "open:neg_tag_zero",
+      "name": "open:empty_plaintext-tag_zero",
       "ok": true
     },
     {
       "detail": "",
-      "name": "open:neg_tag_all_ones",
+      "name": "open:empty_plaintext-tag_ones",
       "ok": true
     },
     {
       "detail": "",
-      "name": "open:neg_ciphertext_bit",
+      "name": "open:empty_plaintext-tag_swapped",
       "ok": true
     },
     {
       "detail": "",
-      "name": "open:neg_ciphertext_truncated",
+      "name": "open:empty_plaintext-aad_changed",
       "ok": true
     },
     {
       "detail": "",
-      "name": "open:neg_ciphertext_extended",
+      "name": "open:empty_plaintext-nonce_changed",
       "ok": true
     },
     {
       "detail": "",
-      "name": "open:neg_aad_changed",
+      "name": "open:empty_plaintext-key_changed",
       "ok": true
     },
     {
       "detail": "",
-      "name": "open:neg_nonce_changed",
+      "name": "open:one_byte-tag_bit",
       "ok": true
     },
     {
       "detail": "",
-      "name": "open:neg_key_changed",
+      "name": "open:one_byte-tag_high_bit",
       "ok": true
     },
     {
       "detail": "",
-      "name": "open:neg_tag_swapped",
+      "name": "open:one_byte-tag_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:one_byte-tag_ones",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:one_byte-tag_swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:one_byte-ct_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:one_byte-ct_truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:one_byte-ct_extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:one_byte-aad_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:one_byte-nonce_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:one_byte-key_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-tag_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-tag_high_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-tag_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-tag_ones",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-tag_swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-ct_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-ct_truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-ct_extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-aad_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-nonce_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:exact_block-key_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-tag_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-tag_high_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-tag_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-tag_ones",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-tag_swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-ct_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-ct_truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-ct_extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-aad_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-nonce_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:two_blocks-key_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-tag_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-tag_high_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-tag_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-tag_ones",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-tag_swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-ct_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-ct_truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-ct_extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-aad_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-nonce_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:large-key_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-tag_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-tag_high_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-tag_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-tag_ones",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-tag_swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-ct_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-ct_truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-ct_extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-aad_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-nonce_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:chunk_boundary-key_changed",
       "ok": true
     },
     {
@@ -373,34 +633,34 @@
       "ok": true
     },
     {
-      "detail": "recovered plaintext differs",
+      "detail": "",
       "name": "roundtrip:large-0",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "recovered plaintext differs",
+      "detail": "",
       "name": "roundtrip:large-1",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "recovered plaintext differs",
+      "detail": "",
       "name": "roundtrip:large-2",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "recovered plaintext differs",
+      "detail": "",
       "name": "roundtrip:chunk_boundary-0",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "recovered plaintext differs",
+      "detail": "",
       "name": "roundtrip:chunk_boundary-1",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "recovered plaintext differs",
+      "detail": "",
       "name": "roundtrip:chunk_boundary-2",
-      "ok": false
+      "ok": true
     },
     {
       "detail": "",
@@ -553,34 +813,34 @@
       "ok": true
     },
     {
-      "detail": "output differs from the independent oracle",
+      "detail": "",
       "name": "oracle:large-0",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "output differs from the independent oracle",
+      "detail": "",
       "name": "oracle:large-1",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "output differs from the independent oracle",
+      "detail": "",
       "name": "oracle:large-2",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "output differs from the independent oracle",
+      "detail": "",
       "name": "oracle:chunk_boundary-0",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "output differs from the independent oracle",
+      "detail": "",
       "name": "oracle:chunk_boundary-1",
-      "ok": false
+      "ok": true
     },
     {
-      "detail": "output differs from the independent oracle",
+      "detail": "",
       "name": "oracle:chunk_boundary-2",
-      "ok": false
+      "ok": true
     },
     {
       "detail": "",
@@ -595,6 +855,571 @@
     {
       "detail": "",
       "name": "oracle:odd_sizes-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:live-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:live-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-0-tag-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-0-tag-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-0-tag-zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-0-aad-appended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-0-nonce-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-0-key-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-0-tag-swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:live-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:live-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-tag-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-tag-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-tag-zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-ct-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-ct-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-ct-truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-ct-extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-aad-appended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-nonce-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-key-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-1-tag-swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:live-15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:live-15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-tag-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-tag-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-tag-zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-ct-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-ct-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-ct-truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-ct-extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-aad-appended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-nonce-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-key-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-15-tag-swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:live-16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:live-16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-tag-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-tag-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-tag-zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-ct-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-ct-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-ct-truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-ct-extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-aad-appended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-nonce-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-key-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-16-tag-swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:live-17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:live-17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-tag-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-tag-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-tag-zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-ct-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-ct-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-ct-truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-ct-extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-aad-appended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-nonce-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-key-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-17-tag-swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:live-64",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:live-64",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-tag-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-tag-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-tag-zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-ct-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-ct-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-ct-truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-ct-extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-aad-appended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-nonce-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-key-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-64-tag-swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:live-129",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:live-129",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-tag-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-tag-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-tag-zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-ct-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-ct-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-ct-truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-ct-extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-aad-appended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-nonce-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-key-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-129-tag-swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:live-4096",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:live-4096",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-tag-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-tag-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-tag-zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-ct-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-ct-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-ct-truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-ct-extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-aad-appended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-nonce-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-key-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-4096-tag-swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:live-65536",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:live-65536",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-tag-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-tag-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-tag-zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-ct-first",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-ct-last",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-ct-truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-ct-extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-aad-appended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-nonce-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-key-changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:live-65536-tag-swapped",
       "ok": true
     },
     {
@@ -634,11 +1459,17 @@
     },
     {
       "detail": "",
-      "name": "determinism",
+      "name": "determinism:empty_plaintext-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "determinism:chunk_boundary-0",
       "ok": true
     }
   ],
-  "failed": 18,
-  "passed": 109,
-  "total": 127
+  "failed": 0,
+  "live_seed": "062b85034dcc031f45d6e27c4edd76a5",
+  "passed": 293,
+  "total": 293
 }

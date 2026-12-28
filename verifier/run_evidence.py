@@ -95,6 +95,8 @@ def main():
     # --- the reference solution ------------------------------------
     shutil.copyfile(os.path.join(repo, "solution", "reference-aead.rs"),
                     os.path.join(package, "src", "aead.rs"))
+    shutil.copyfile(os.path.join(repo, "solution", "reference-candidate-tests.rs"),
+                    os.path.join(package, "tests", "candidate", "main.rs"))
     code, out = run(["cargo", "test", "--release", "--offline"], cwd=package)
     write(os.path.join(evidence, "reference-cargo-test.log"), out)
     summary["reference_cargo_test_exit"] = code
@@ -112,7 +114,7 @@ def main():
         failures.append("the verifier must accept the reference solution")
 
     # --- the oracle cross-check ------------------------------------
-    code, out = run([sys.executable, os.path.join(HERE, "crosscheck_oracle.py")])
+    code, out = run([sys.executable, os.path.join(HERE, "crosscheck_oracle.py"), "--allow-missing"])
     write(os.path.join(evidence, "oracle-crosscheck.log"), out)
     summary["oracle_crosscheck_exit"] = code
     if code != 0:

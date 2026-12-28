@@ -1,0 +1,19 @@
+checks: 275 passed, 18 failed, 293 total
+FAIL seal:live-0: exit 2, stderr=sealrush_cli: seal failed: AuthenticationFailed
+FAIL roundtrip:live-0: a valid message was rejected
+FAIL seal:live-1: exit 2, stderr=sealrush_cli: seal failed: AuthenticationFailed
+FAIL roundtrip:live-1: a valid message was rejected
+FAIL seal:live-15: exit 2, stderr=sealrush_cli: seal failed: AuthenticationFailed
+FAIL roundtrip:live-15: a valid message was rejected
+FAIL seal:live-16: exit 2, stderr=sealrush_cli: seal failed: AuthenticationFailed
+FAIL roundtrip:live-16: a valid message was rejected
+FAIL seal:live-17: exit 2, stderr=sealrush_cli: seal failed: AuthenticationFailed
+FAIL roundtrip:live-17: a valid message was rejected
+FAIL seal:live-64: exit 2, stderr=sealrush_cli: seal failed: AuthenticationFailed
+FAIL roundtrip:live-64: a valid message was rejected
+FAIL seal:live-129: exit 2, stderr=sealrush_cli: seal failed: AuthenticationFailed
+FAIL roundtrip:live-129: a valid message was rejected
+FAIL seal:live-4096: exit 2, stderr=sealrush_cli: seal failed: AuthenticationFailed
+FAIL roundtrip:live-4096: a valid message was rejected
+FAIL seal:live-65536: exit 2, stderr=sealrush_cli: seal failed: AuthenticationFailed
+FAIL roundtrip:live-65536: a valid message was rejected

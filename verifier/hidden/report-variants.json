@@ -1,4 +1,5 @@
 {
+  "baseline_control_passed": true,
   "control_passed": true,
   "results": [
     {
@@ -6,24 +7,38 @@
       "exit_code": 0,
       "expectation": "control must pass",
       "tail": [
+        "test the_length_fields_are_part_of_the_mac_input ... ok",
+        "test the_padding_length_follows_the_rfc ... ok",
+        "test the_tag_is_reduced_before_the_key_is_added ... ok",
+        "test the_tag_is_sixteen_bytes_long ... ok",
         "",
-        "   Doc-tests sealrush",
-        "",
-        "running 0 tests",
-        "",
-        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
       ],
       "variant": "(control)"
+    },
+    {
+      "caught": false,
+      "exit_code": 0,
+      "expectation": "candidate tests must pass against a known-correct different implementation",
+      "tail": [
+        "test the_tag_is_sixteen_bytes_long ... ok",
+        "test every_keystream_block_is_different ... ok",
+        "test the_tag_is_reduced_before_the_key_is_added ... ok",
+        "test the_padding_length_follows_the_rfc ... ok",
+        "",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+      ],
+      "variant": "(control-baseline)"
     },
     {
       "caught": true,
       "exit_code": 101,
       "expectation": "the candidate's tests must fail",
       "tail": [
-        "    a_second_known_answer_vector",
         "    the_ciphertext_is_the_encrypted_plaintext",
+        "    the_keystream_does_not_repeat",
         "",
-        "test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: FAILED. 5 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
         "",
         "error: test failed, to rerun pass `--test candidate`"
       ],
@@ -34,12 +49,12 @@
       "exit_code": 101,
       "expectation": "the candidate's tests must fail",
       "tail": [
-        "failures:",
-        "    rfc8439_aead_vector",
+        "    every_keystream_block_is_different",
+        "    the_keystream_does_not_repeat",
         "",
-        "test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
         "",
-        "error: test failed, to rerun pass `--test contract`"
+        "error: test failed, to rerun pass `--test candidate`"
       ],
       "variant": "counter_not_incremented"
     },
@@ -76,12 +91,12 @@
       "exit_code": 101,
       "expectation": "the candidate's tests must fail",
       "tail": [
-        "failures:",
-        "    rfc8439_aead_vector",
+        "    every_keystream_block_is_different",
+        "    the_keystream_does_not_repeat",
         "",
-        "test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
         "",
-        "error: test failed, to rerun pass `--test contract`"
+        "error: test failed, to rerun pass `--test candidate`"
       ],
       "variant": "keystream_reused"
     },

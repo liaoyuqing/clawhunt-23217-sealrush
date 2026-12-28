@@ -1,0 +1,133 @@
+{
+  "control_passed": false,
+  "results": [
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "control must pass",
+      "tail": [
+        "failures:",
+        "    deliberately_failing_test",
+        "",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "(control)"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    deliberately_failing_test",
+        "",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "ciphertext_not_written_back"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    deliberately_failing_test",
+        "",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "counter_not_incremented"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    deliberately_failing_test",
+        "",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "deferred_reduction_dropped"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    deliberately_failing_test",
+        "",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "empty_message_tag_wrong"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    deliberately_failing_test",
+        "",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "keystream_reused"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    deliberately_failing_test",
+        "",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "length_block_dropped"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    deliberately_failing_test",
+        "",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "padding_length_wrong"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    deliberately_failing_test",
+        "",
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "tag_truncated"
+    }
+  ],
+  "variants_caught": 8,
+  "variants_total": 8
+}

@@ -1,4 +1,5 @@
 control: exit 0 (ok)
+control-baseline: exit 0 (ok)
 ciphertext_not_written_back      exit 101  caught
 counter_not_incremented          exit 101  caught
 deferred_reduction_dropped       exit 101  caught
