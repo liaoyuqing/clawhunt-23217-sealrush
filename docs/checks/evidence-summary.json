@@ -1,0 +1,15 @@
+{
+  "oracle_crosscheck_exit": 0,
+  "reference_cargo_test_exit": 0,
+  "starter_cargo_test_exit": 101,
+  "starter_contract_passed": true,
+  "starter_performance_failed": true,
+  "toolchain": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "python": "Python 3.11.2",
+    "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)"
+  },
+  "variant_matrix_exit": 0,
+  "variants_caught": "8 of 8",
+  "verifier_reference_exit": 0
+}

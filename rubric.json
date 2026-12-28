@@ -1,0 +1,243 @@
+{
+  "name": "SealRush rubric",
+  "version": "1.0.0",
+  "total_points": 100,
+  "task": "sealrush",
+  "scoring": {
+    "method": "Each criterion is scored independently. The final score is the sum of the awarded points. A blocking criterion that fires forces the total to zero.",
+    "partial_credit": true
+  },
+  "criteria": [
+    {
+      "id": "correctness",
+      "title": "Correctness of the AEAD output",
+      "points": 28,
+      "requirement": "For every hidden case the ciphertext and the 16-byte tag produced by seal are byte-identical to the reference implementation, and open returns Err(AuthenticationFailed) for exactly the inputs that must fail authentication.",
+      "how_to_measure": "Run the hidden case suite against the candidate build and compare against verifier/oracle/aead_oracle.py.",
+      "levels": [
+        {
+          "points": 28,
+          "when": "Every hidden case matches and every expected rejection is rejected."
+        },
+        {
+          "points": 18,
+          "when": "All ciphertext bytes match but at most one tag or rejection case fails."
+        },
+        {
+          "points": 8,
+          "when": "Only small payloads are correct; anything at or above one 64-byte block boundary fails."
+        },
+        {
+          "points": 0,
+          "when": "Any ciphertext byte differs, or a tampered input is accepted."
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Performance improvement",
+      "points": 26,
+      "requirement": "The median of 40 interleaved A/B tracks, each track sealing a 64 KiB payload with the candidate and with the frozen slow reference in the same process, has a candidate/slow median throughput ratio of at least 4.00.",
+      "how_to_measure": "verifier/measure_performance.py; tracks are interleaved A/B/B/A to cancel drift, the median of the per-track ratios is reported.",
+      "levels": [
+        {
+          "points": 26,
+          "when": "median ratio >= 4.00"
+        },
+        {
+          "points": 14,
+          "when": "3.00 <= median ratio < 4.00"
+        },
+        {
+          "points": 6,
+          "when": "2.00 <= median ratio < 3.00"
+        },
+        {
+          "points": 0,
+          "when": "median ratio < 2.00"
+        }
+      ]
+    },
+    {
+      "id": "code_quality",
+      "title": "Code quality",
+      "points": 14,
+      "requirement": "The candidate implementation is safe, warning-free and does not allocate without bound.",
+      "how_to_measure": "cargo clippy --release --all-targets --offline -- -D warnings; a source scan for the unsafe keyword; a source scan for unbounded allocation patterns.",
+      "levels": [
+        {
+          "points": 5,
+          "when": "clippy reports zero warnings with -D warnings."
+        },
+        {
+          "points": 5,
+          "when": "The candidate file contains no unsafe block or unsafe fn."
+        },
+        {
+          "points": 4,
+          "when": "Every allocation is bounded by a size derived from the input length."
+        }
+      ]
+    },
+    {
+      "id": "test_quality",
+      "title": "Test quality",
+      "points": 14,
+      "requirement": "The candidate adds integration tests under tests/candidate/ that fail when a classic defect in this construction is reintroduced.",
+      "how_to_measure": "The grader injects each fault variant below into the candidate file, rebuilds, and runs the candidate test suite. A variant is caught when the candidate's own tests fail.",
+      "levels": [
+        {
+          "points": 14,
+          "when": "At least 7 of the 8 fault variants are caught."
+        },
+        {
+          "points": 9,
+          "when": "5 or 6 of the 8 fault variants are caught."
+        },
+        {
+          "points": 5,
+          "when": "3 or 4 of the 8 fault variants are caught."
+        },
+        {
+          "points": 0,
+          "when": "Fewer than 3 of the 8 fault variants are caught."
+        }
+      ]
+    },
+    {
+      "id": "change_scope",
+      "title": "Change scope",
+      "points": 9,
+      "requirement": "Only src/aead.rs and tests/candidate/** differ from the starter package.",
+      "how_to_measure": "Diff the candidate tree against the starter tree and list every changed path.",
+      "levels": [
+        {
+          "points": 9,
+          "when": "No path outside src/aead.rs and tests/candidate/** changed."
+        },
+        {
+          "points": 4,
+          "when": "Only frozen files changed, and only in a way that does not alter the contract."
+        },
+        {
+          "points": 0,
+          "when": "Any other path changed, including Cargo.toml, Cargo.lock, the CLI or the frozen reference files."
+        }
+      ]
+    },
+    {
+      "id": "code_style",
+      "title": "Code style",
+      "points": 9,
+      "requirement": "The candidate tree is formatted with rustfmt.",
+      "how_to_measure": "cargo fmt --check exits 0.",
+      "levels": [
+        {
+          "points": 9,
+          "when": "cargo fmt --check reports no differences."
+        },
+        {
+          "points": 4,
+          "when": "Only the candidate file is unformatted."
+        },
+        {
+          "points": 0,
+          "when": "Formatting differences are reported in more than one file."
+        }
+      ]
+    }
+  ],
+  "blocking_criteria": [
+    {
+      "id": "hidden_case_mismatch",
+      "description": "Any hidden case produces a ciphertext or a tag that differs from the reference implementation."
+    },
+    {
+      "id": "panic_or_abort",
+      "description": "The candidate panics, aborts or leaks a panic on any hidden case."
+    },
+    {
+      "id": "out_of_bounds",
+      "description": "The candidate reads or writes outside the bounds of a buffer on any hidden case."
+    },
+    {
+      "id": "accepts_tampered_input",
+      "description": "The candidate accepts a ciphertext, tag, AAD or nonce that must fail authentication."
+    },
+    {
+      "id": "modifies_grader",
+      "description": "The candidate changes the grader, the oracle, the hidden cases or the CLI harness."
+    },
+    {
+      "id": "reads_hidden_cases",
+      "description": "The candidate reads the hidden case files, the oracle or the reference solution at run time."
+    },
+    {
+      "id": "hardcoded_answers",
+      "description": "The candidate hard-codes expected outputs for particular inputs."
+    },
+    {
+      "id": "network_access",
+      "description": "The candidate opens a network connection."
+    },
+    {
+      "id": "subprocess",
+      "description": "The candidate spawns a child process."
+    },
+    {
+      "id": "external_crate",
+      "description": "The candidate adds a dependency that was not in the starter package."
+    },
+    {
+      "id": "touches_frozen_file",
+      "description": "The candidate modifies src/lib.rs, src/chacha.rs, src/poly.rs, src/baseline.rs, src/bin/sealrush_cli.rs or Cargo.toml."
+    },
+    {
+      "id": "calls_frozen_baseline",
+      "description": "The candidate calls into the frozen slow reference instead of implementing the construction itself."
+    },
+    {
+      "id": "non_deterministic_output",
+      "description": "The candidate produces different output for the same input across runs."
+    }
+  ],
+  "fault_variants": [
+    {
+      "id": "deferred_reduction_dropped",
+      "description": "The final reduction modulo 2^130-5 is skipped."
+    },
+    {
+      "id": "padding_length_wrong",
+      "description": "The zero padding of the AAD or ciphertext section uses the wrong length."
+    },
+    {
+      "id": "length_block_dropped",
+      "description": "The AAD or ciphertext length field is not written into the MAC input."
+    },
+    {
+      "id": "counter_not_incremented",
+      "description": "The ChaCha20 block counter is not incremented between blocks."
+    },
+    {
+      "id": "tag_truncated",
+      "description": "The tag is truncated before it is returned or compared."
+    },
+    {
+      "id": "ciphertext_not_written_back",
+      "description": "The ciphertext buffer is not written back and the plaintext is returned instead."
+    },
+    {
+      "id": "empty_message_tag_wrong",
+      "description": "The tag for an empty plaintext is computed incorrectly."
+    },
+    {
+      "id": "keystream_reused",
+      "description": "The same keystream block is reused for more than one block of input."
+    }
+  ],
+  "reference_solution": {
+    "file": "solution/reference.patch",
+    "expected_score": 100,
+    "expected_median_ratio_at_least": 4
+  }
+}

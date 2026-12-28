@@ -1,0 +1,133 @@
+{
+  "control_passed": true,
+  "results": [
+    {
+      "caught": false,
+      "exit_code": 0,
+      "expectation": "control must pass",
+      "tail": [
+        "",
+        "   Doc-tests sealrush",
+        "",
+        "running 0 tests",
+        "",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ],
+      "variant": "(control)"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "    a_second_known_answer_vector",
+        "    the_ciphertext_is_the_encrypted_plaintext",
+        "",
+        "test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "ciphertext_not_written_back"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    rfc8439_aead_vector",
+        "",
+        "test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test contract`"
+      ],
+      "variant": "counter_not_incremented"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    a_second_known_answer_vector",
+        "",
+        "test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "deferred_reduction_dropped"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    a_second_known_answer_vector",
+        "",
+        "test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "empty_message_tag_wrong"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "failures:",
+        "    rfc8439_aead_vector",
+        "",
+        "test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test contract`"
+      ],
+      "variant": "keystream_reused"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "    the_keystream_does_not_repeat",
+        "    the_tag_is_reduced_before_the_key_is_added",
+        "",
+        "test result: FAILED. 4 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "length_block_dropped"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "    the_keystream_does_not_repeat",
+        "    the_tag_is_reduced_before_the_key_is_added",
+        "",
+        "test result: FAILED. 3 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "padding_length_wrong"
+    },
+    {
+      "caught": true,
+      "exit_code": 101,
+      "expectation": "the candidate's tests must fail",
+      "tail": [
+        "    a_second_known_answer_vector",
+        "    the_tag_is_sixteen_bytes_long",
+        "",
+        "test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "",
+        "error: test failed, to rerun pass `--test candidate`"
+      ],
+      "variant": "tag_truncated"
+    }
+  ],
+  "variants_caught": 8,
+  "variants_total": 8
+}

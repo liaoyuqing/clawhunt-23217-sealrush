@@ -1,0 +1,38 @@
+ok   rfc8439 ciphertext
+ok   rfc8439 tag
+ok   rfc8439 decrypt
+ok   rfc8439 poly1305
+ok   nacl ct #0
+ok   nacl tag #0
+ok   nacl roundtrip #0
+ok   nacl ct #1
+ok   nacl tag #1
+ok   nacl roundtrip #1
+ok   nacl ct #2
+ok   nacl tag #2
+ok   nacl roundtrip #2
+ok   nacl ct #3
+ok   nacl tag #3
+ok   nacl roundtrip #3
+ok   nacl ct #4
+ok   nacl tag #4
+ok   nacl roundtrip #4
+ok   nacl ct #5
+ok   nacl tag #5
+ok   nacl roundtrip #5
+ok   openssl ct #0
+ok   openssl tag #0
+ok   openssl ct #1
+ok   openssl tag #1
+ok   openssl ct #2
+ok   openssl tag #2
+ok   openssl ct #3
+ok   openssl tag #3
+ok   openssl ct #4
+ok   openssl tag #4
+ok   openssl ct #5
+ok   openssl tag #5
+ok   tampered tag rejected
+ok   truncated ciphertext rejected
+
+CROSS-CHECK PASSED

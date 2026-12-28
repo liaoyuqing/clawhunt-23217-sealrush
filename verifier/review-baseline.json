@@ -1,0 +1,644 @@
+{
+  "case_count": 47,
+  "cases_file": "cases.json",
+  "checks": [
+    {
+      "detail": "",
+      "name": "seal:empty_plaintext-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:empty_plaintext-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:empty_plaintext-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:one_byte-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:one_byte-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:one_byte-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:short_under_block-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:short_under_block-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:short_under_block-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:exact_block-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:exact_block-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:exact_block-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:block_plus_one-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:block_plus_one-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:block_plus_one-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:two_blocks-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:two_blocks-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:two_blocks-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:aad_short-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:aad_short-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:aad_short-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:aad_exact_block-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:aad_exact_block-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:aad_exact_block-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:aad_long-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:aad_long-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:aad_long-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:large-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:large-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:large-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:chunk_boundary-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:chunk_boundary-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:chunk_boundary-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:odd_sizes-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:odd_sizes-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seal:odd_sizes-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_tag_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_tag_high_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_tag_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_tag_all_ones",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_ciphertext_bit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_ciphertext_truncated",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_ciphertext_extended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_aad_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_nonce_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_key_changed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "open:neg_tag_swapped",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:empty_plaintext-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:empty_plaintext-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:empty_plaintext-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:one_byte-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:one_byte-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:one_byte-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:short_under_block-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:short_under_block-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:short_under_block-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:exact_block-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:exact_block-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:exact_block-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:block_plus_one-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:block_plus_one-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:block_plus_one-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:two_blocks-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:two_blocks-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:two_blocks-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:aad_short-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:aad_short-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:aad_short-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:aad_exact_block-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:aad_exact_block-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:aad_exact_block-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:aad_long-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:aad_long-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:aad_long-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:large-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:large-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:large-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:chunk_boundary-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:chunk_boundary-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:chunk_boundary-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:odd_sizes-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:odd_sizes-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "roundtrip:odd_sizes-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:empty_plaintext-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:empty_plaintext-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:empty_plaintext-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:one_byte-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:one_byte-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:one_byte-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:short_under_block-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:short_under_block-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:short_under_block-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:exact_block-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:exact_block-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:exact_block-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:block_plus_one-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:block_plus_one-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:block_plus_one-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:two_blocks-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:two_blocks-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:two_blocks-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:aad_short-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:aad_short-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:aad_short-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:aad_exact_block-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:aad_exact_block-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:aad_exact_block-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:aad_long-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:aad_long-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:aad_long-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:large-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:large-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:large-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:chunk_boundary-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:chunk_boundary-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:chunk_boundary-2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:odd_sizes-0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:odd_sizes-1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "oracle:odd_sizes-2",
+      "ok": true
+    },
+    {
+      "detail": "exit 2 (expected 2), stderr=sealrush_cli: key: hex string must have an even length",
+      "name": "robustness:odd_hex_key",
+      "ok": true
+    },
+    {
+      "detail": "exit 2 (expected 2), stderr=sealrush_cli: key: expected 32 bytes, got 16",
+      "name": "robustness:short_key",
+      "ok": true
+    },
+    {
+      "detail": "exit 2 (expected 2), stderr=sealrush_cli: nonce: expected 12 bytes, got 8",
+      "name": "robustness:short_nonce",
+      "ok": true
+    },
+    {
+      "detail": "exit 2 (expected 2), stderr=sealrush_cli: key: invalid hex digit",
+      "name": "robustness:non_hex",
+      "ok": true
+    },
+    {
+      "detail": "exit 2 (expected 2), stderr=sealrush_cli: tag: expected 16 bytes, got 8",
+      "name": "robustness:short_tag",
+      "ok": true
+    },
+    {
+      "detail": "exit 2 (expected 2), stderr=sealrush_cli: unknown command: frobnicate",
+      "name": "robustness:unknown_command",
+      "ok": true
+    },
+    {
+      "detail": "exit 2 (expected 2), stderr=sealrush_cli: seal expects 4 arguments",
+      "name": "robustness:missing_arguments",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "determinism",
+      "ok": true
+    }
+  ],
+  "failed": 0,
+  "passed": 127,
+  "total": 127
+}

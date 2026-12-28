@@ -1,0 +1,10 @@
+ok   rfc8439 ciphertext
+ok   rfc8439 tag
+ok   rfc8439 decrypt
+ok   rfc8439 poly1305
+skip PyNaCl cross-check (module unavailable)
+skip python-cryptography cross-check (module unavailable)
+ok   tampered tag rejected
+ok   truncated ciphertext rejected
+
+CROSS-CHECK PASSED

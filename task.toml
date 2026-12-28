@@ -1,0 +1,62 @@
+name = "sealrush"
+version = "1.0.0"
+difficulty = "expert"
+domain = "cryptography-library"
+category = "performance-optimization"
+language = "rust"
+
+# Frozen environment. The candidate may not change these.
+[environment]
+image = "rust:1.85-bookworm"
+os = "debian-12"
+arch = "x86_64"
+rustc = "1.85.1"
+cargo = "1.85.1"
+edition = "2021"
+network = "none"
+crates = "none"
+cpus = 4
+memory = "4GiB"
+
+# Frozen public contract. Changing any of this breaks the task.
+[contract]
+library = "sealrush"
+entry_point = "src/aead.rs"
+functions = ["seal", "open"]
+error_type = "sealrush::Error"
+contract_version = "sealrush-contract-1"
+
+# The candidate may only edit these paths.
+[editable]
+paths = ["src/aead.rs", "tests/candidate/**"]
+
+# Everything below is frozen: the grader and the hidden cases depend on it.
+[frozen]
+paths = [
+  "src/lib.rs",
+  "src/chacha.rs",
+  "src/poly.rs",
+  "src/baseline.rs",
+  "src/bin/sealrush_cli.rs",
+  "Cargo.toml",
+]
+
+# Entry point the verifier drives from outside the crate.
+[verifier]
+interface = "cli"
+binary = "sealrush_cli"
+commands = ["seal", "open", "seal-file", "open-file", "bench-file", "version"]
+oracle = "verifier/oracle/aead_oracle.py"
+
+# Performance target, measured as the median of interleaved A/B tracks.
+[performance]
+baseline = "src/baseline.rs"
+target_ratio = 4.0
+tracks = 40
+interleaved = true
+payload_bytes = 65536
+
+# Scoring weights. They add up to 100.
+[rubric]
+file = "rubric.json"
+total = 100

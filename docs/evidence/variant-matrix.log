@@ -1,0 +1,11 @@
+control: exit 0 (ok)
+ciphertext_not_written_back      exit 101  caught
+counter_not_incremented          exit 101  caught
+deferred_reduction_dropped       exit 101  caught
+empty_message_tag_wrong          exit 101  caught
+keystream_reused                 exit 101  caught
+length_block_dropped             exit 101  caught
+padding_length_wrong             exit 101  caught
+tag_truncated                    exit 101  caught
+
+variants caught: 8 of 8
